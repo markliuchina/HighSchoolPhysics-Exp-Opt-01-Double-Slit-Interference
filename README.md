@@ -1,3 +1,9 @@
+# 开发需要成本、时间，如果你觉得本项目有帮助，并且在你的课堂上有成效，请考虑资助本项目，谢谢：
+<img width="828" height="1124" alt="6411113db5e03c1bd2e18af67ee10c99" src="https://github.com/user-attachments/assets/364d41c5-c948-4382-a2a6-5a3f1e044fb6" /><img width="1708" height="2560" alt="e4fd186655b81425b94ec1fb9730bd4f" src="https://github.com/user-attachments/assets/5d2aebaa-175d-45c7-b12c-255635ac6747" />
+
+
+
+
 # 用双缝干涉测量光的波长 · 3D 交互课件
 
 人教版高中物理选择性必修一实验课件。以视频《视频4：（演示实验）用双缝干涉测量光的波长》为流程依据，按 **J2515 双缝干涉实验仪 + J2507 光具座 + J1202 / J1202-1 学生电源** 构建可交互三维实验台和完整数据处理流程。
