@@ -1,0 +1,23 @@
+{
+	"name": "double-slit-interference-courseware",
+	"version": "1.0.0",
+	"private": true,
+	"type": "module",
+	"description": "用双缝干涉测量光的波长 · 3D 交互实验课件",
+	"scripts": {
+		"build": "node build.mjs",
+		"test": "node test/smoke.mjs",
+		"test:e2e": "node test/e2e.mjs",
+		"test:ui": "node test/ui-e2e.mjs",
+		"test:interactions": "node test/interactions.mjs",
+		"test:visual": "node test/visual-checks.mjs"
+	},
+	"dependencies": {
+		"katex": "^0.19.1",
+		"three": "^0.187.0"
+	},
+	"devDependencies": {
+		"esbuild": "^0.28.2",
+		"playwright-core": "^1.66.1"
+	}
+}

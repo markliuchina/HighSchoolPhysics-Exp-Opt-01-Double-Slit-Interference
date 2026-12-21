@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#061018">
+<title>用双缝干涉测量光的波长 · 3D交互实验课件</title>
+<meta name="description" content="人教版高中物理选择性必修一：用双缝干涉测量光的波长。J2515 双缝干涉实验仪、J2507 光具座、J1202 学生电源 1:1 三维建模与交互实验。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%230b202a'/%3E%3Cpath d='M14 12v9M14 27v9M34 12v9M34 27v9' stroke='%237dddfb' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M20 16c3 3 3 13 0 16M28 16c-3 3-3 13 0 16M24 22v4' stroke='%23ffd28d' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<!--KATEX-->
+<!--STYLE-->
+</head>
+<body>
+<div id="loadingScreen" class="loading-screen" aria-live="polite">
+  <div class="loading-interference" aria-hidden="true"></div>
+  <div class="loading-inner">
+    <div class="loading-kicker">OPTICS LAB · 3D</div>
+    <h1>用双缝干涉测量光的波长</h1>
+    <p>正在校准光路并点亮实验台…</p>
+    <div class="loading-bar"><span></span></div>
+    <div class="loading-spec">J2515 · J2507 · J1202</div>
+  </div>
+</div>
+
+<div id="app" class="app-shell" hidden>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" role="img">
+          <defs>
+            <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#9fe8ff"/>
+              <stop offset="0.55" stop-color="#45a8d4"/>
+              <stop offset="1" stop-color="#ffc46d"/>
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="44" height="44" rx="13" fill="rgba(9,27,38,0.92)" stroke="rgba(119,198,225,0.38)"/>
+          <path d="M14 12v9M14 27v9M34 12v9M34 27v9" stroke="url(#brandGrad)" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M20 15c3 3 3 15 0 18M27 15c-3 3-3 15 0 18" stroke="rgba(255,240,205,0.75)" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+          <path d="M23.5 22.2v3.6" stroke="#ffe0a3" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="brand-copy">
+        <div class="brand-title">双缝干涉测波长</div>
+        <div class="brand-sub">人教版 · 选择性必修第一册 <span>实验：用双缝干涉测量光的波长</span></div>
+      </div>
+    </div>
+
+    <nav class="topnav" aria-label="课件导航">
+      <button type="button" data-sheet="principle" class="nav-btn">原理演示</button>
+      <button type="button" data-sheet="equipment" class="nav-btn">器材档案</button>
+      <button type="button" data-sheet="lab" class="nav-btn is-active" aria-current="page">实验操作</button>
+      <button type="button" data-sheet="data" class="nav-btn">数据处理</button>
+      <button type="button" data-sheet="notes" class="nav-btn">注意事项</button>
+    </nav>
+
+    <div class="top-actions">
+      <button type="button" id="btnReset" class="icon-btn" title="重置实验">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v5h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>重置</span>
+      </button>
+      <button type="button" id="btnFullscreen" class="icon-btn" title="全屏演示">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>全屏</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <aside class="panel guide-panel" id="guidePanel" aria-label="实验向导">
+      <div class="panel-head guide-head">
+        <div>
+          <div class="eyebrow">GUIDED LAB</div>
+          <h2>实验向导</h2>
+        </div>
+        <div class="mode-switch" role="group" aria-label="学习模式">
+          <button type="button" data-mode="guided" class="mode-btn is-active">引导</button>
+          <button type="button" data-mode="free" class="mode-btn">自由</button>
+        </div>
+      </div>
+      <div class="guided-view side-view" id="guidedView">
+        <div class="step-list" id="stepList"></div>
+        <div class="step-card" id="stepCard"></div>
+      </div>
+      <div class="free-view side-view" id="freeView" hidden></div>
+      <div class="guide-footer" id="guideFooter">
+        <button type="button" id="btnPrev" class="footer-btn ghost">上一步</button>
+        <div class="footer-progress" id="footerProgress">1 / 8</div>
+        <button type="button" id="btnNext" class="footer-btn primary">下一步</button>
+      </div>
+    </aside>
+
+    <main class="stage" id="stage">
+      <div class="canvas-host" id="canvasHost" aria-label="三维实验台，可自由旋转、缩放和拖动仪器"></div>
+
+      <div class="stage-topbar">
+        <div class="stage-heading">
+          <div class="stage-title"><span class="live-dot"></span><span id="stageStepTitle">装配干涉仪</span></div>
+          <div class="stage-sub" id="stageSub">J2515 双缝干涉实验仪 · J2507 光具座 · J1202 学生电源</div>
+        </div>
+        <div class="stage-chiprow" id="stageConfig">
+          <span class="config-chip" id="chipLight">白光</span>
+          <span class="config-chip" id="chipD">d = 0.250 mm</span>
+          <span class="config-chip" id="chipL">L = 700 mm</span>
+          <span class="config-chip" id="chipPower">光源 12 V</span>
+        </div>
+      </div>
+
+      <div class="stage-tools">
+        <button type="button" class="stage-toggle is-on" id="toggleLabels" title="显示或隐藏器材标注">标注</button>
+        <button type="button" class="stage-toggle is-on" id="toggleRays" title="显示或隐藏辅助光路">光路</button>
+        <button type="button" class="stage-toggle" id="toggleCutaway" title="将遮光管变为半透明，观察内部结构">剖视</button>
+      </div>
+
+      <div class="view-dock" id="viewDock" role="group" aria-label="预设视角">
+        <button type="button" data-view="overview" class="view-chip is-active">全景</button>
+        <button type="button" data-view="source" class="view-chip">光源</button>
+        <button type="button" data-view="slits" class="view-chip">双缝</button>
+        <button type="button" data-view="lever" class="view-chip">拨杆</button>
+        <button type="button" data-view="slitview" class="view-chip">缝片</button>
+        <button type="button" data-view="head" class="view-chip">测量头</button>
+        <button type="button" data-view="top" class="view-chip">俯视</button>
+      </div>
+
+      <div class="touch-camera" id="touchCamera" aria-label="大屏触屏视角控制">
+        <div class="touch-camera-head">
+          <span>视角控制</span>
+          <button type="button" class="touch-camera-toggle" id="touchCameraToggle" aria-expanded="true">收起</button>
+        </div>
+        <div class="touch-camera-body">
+          <div class="camera-stick-block">
+            <div class="camera-stick" id="cameraOrbitStick" data-camera-stick="orbit" role="application" aria-label="拖动转动视角">
+              <span class="camera-stick-knob"></span>
+            </div>
+            <span class="camera-stick-label">转动</span>
+            <div class="camera-step-row">
+              <button type="button" data-camera-step="orbit-left" aria-label="视角左转" title="视角左转">↺</button>
+              <button type="button" data-camera-step="orbit-right" aria-label="视角右转" title="视角右转">↻</button>
+            </div>
+          </div>
+          <div class="camera-stick-block">
+            <div class="camera-stick" id="cameraPanStick" data-camera-stick="pan" role="application" aria-label="拖动平移视角">
+              <span class="camera-stick-knob"></span>
+            </div>
+            <span class="camera-stick-label">平移</span>
+            <div class="camera-pan-pad">
+              <button type="button" data-camera-step="pan-up" aria-label="视角上移" title="视角上移">↑</button>
+              <button type="button" data-camera-step="pan-left" aria-label="视角左移" title="视角左移">←</button>
+              <button type="button" data-camera-step="pan-down" aria-label="视角下移" title="视角下移">↓</button>
+              <button type="button" data-camera-step="pan-right" aria-label="视角右移" title="视角右移">→</button>
+            </div>
+          </div>
+          <div class="camera-tool-column">
+            <button type="button" data-camera-step="zoom-in" aria-label="放大视角" title="放大">＋</button>
+            <button type="button" data-camera-step="zoom-out" aria-label="缩小视角" title="缩小">－</button>
+            <button type="button" data-camera-step="reset" aria-label="回到全景" title="回到全景">回正</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-help">
+        <span class="mouse-icon" aria-hidden="true"></span>
+        左键旋转 · 滚轮缩放 · 右键平移 · 点击或拖动仪器
+      </div>
+      <div class="hover-hint" id="hoverHint" aria-live="polite"></div>
+      <div class="corner corner-nw"></div>
+      <div class="corner corner-ne"></div>
+      <div class="corner corner-sw"></div>
+      <div class="corner corner-se"></div>
+      <div class="toast-host" id="toastHost" aria-live="polite"></div>
+    </main>
+
+    <aside class="panel control-panel" id="controlPanel" aria-label="操作台">
+      <div class="panel-head control-head">
+        <div>
+          <div class="eyebrow">INSTRUMENT CONSOLE</div>
+          <h2>操作台</h2>
+        </div>
+        <div class="head-status" id="headStatus"><i></i><span>光源待机</span></div>
+      </div>
+
+      <div class="view-block">
+        <div class="view-frame" id="viewFrame">
+          <canvas id="viewCanvas" aria-label="目镜视场"></canvas>
+          <div class="view-badge" id="viewBadge">尚未安装观察系统</div>
+          <div class="view-corner view-corner-tl"></div>
+          <div class="view-corner view-corner-br"></div>
+        </div>
+        <div class="view-caption" id="viewCaption">安装观察系统或测量头后，可在此看到实时干涉图样。</div>
+      </div>
+
+      <div class="console-scroll" id="consoleScroll">
+        <div class="readout-area" id="readoutArea" hidden>
+          <div class="condition-cards" id="conditionCards"></div>
+          <div class="reading-row">
+            <div class="reading-label">
+              <span>测量头读数</span>
+              <strong id="readingValue">5.00<small> mm</small></strong>
+            </div>
+            <span class="align-chip" id="alignStatus">未对准</span>
+          </div>
+          <div class="readout-hint" id="readoutHint"></div>
+          <div class="fine-row">
+            <button type="button" class="fine-btn" data-delta="-0.10">−0.10</button>
+            <button type="button" class="fine-btn" data-delta="-0.02">−0.02</button>
+            <button type="button" class="fine-btn" data-delta="0.02">+0.02</button>
+            <button type="button" class="fine-btn" data-delta="0.10">+0.10</button>
+            <button type="button" class="fine-btn center-btn" id="btnCenter">回到零级</button>
+          </div>
+          <input type="range" id="readingSlider" class="range reading-slider" min="0" max="20" step="0.02" value="5.00" aria-label="测量头读数，单位毫米">
+          <div class="reading-scale"><span>0</span><span>10</span><span>20 mm</span></div>
+          <div class="scale-zoom-wrap" id="scaleZoomWrap">
+            <canvas id="scaleZoomCanvas" aria-label="测量头刻度放大窗"></canvas>
+            <div class="scale-breakdown" id="scaleBreakdown"></div>
+          </div>
+          <div class="record-grid" id="recordGrid">
+            <button type="button" class="record-btn" id="recordA1" title="记录第 1 条亮纹的读数">
+              <span class="record-key">\(a_1\)</span>
+              <span class="record-copy">记录第 1 条</span>
+              <span class="record-val" id="recordA1Val"></span>
+            </button>
+            <button type="button" class="record-btn" id="recordAn" title="记录第 4 条亮纹的读数">
+              <span class="record-key">\(a_n\)</span>
+              <span class="record-copy">记录第 4 条</span>
+              <span class="record-val" id="recordAnVal"></span>
+            </button>
+          </div>
+        </div>
+
+        <div id="consoleSections"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<div class="overlay-root" id="overlayRoot" hidden aria-hidden="true">
+  <div class="overlay-backdrop" data-close-overlay></div>
+  <section class="overlay-dialog" role="dialog" aria-modal="true" aria-labelledby="overlayTitle">
+    <header class="overlay-header">
+      <div>
+        <div class="eyebrow" id="overlayEyebrow">COURSEWARE</div>
+        <h2 id="overlayTitle">原理演示</h2>
+      </div>
+      <button type="button" class="overlay-close" data-close-overlay aria-label="关闭">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </header>
+    <div class="overlay-body" id="overlayBody">
+      <div class="sheet" id="sheetPrinciple" data-sheet="principle"></div>
+      <div class="sheet" id="sheetEquipment" data-sheet="equipment"></div>
+      <div class="sheet" id="sheetData" data-sheet="data"></div>
+      <div class="sheet" id="sheetNotes" data-sheet="notes"></div>
+    </div>
+  </section>
+</div>
+
+<div class="confirm-root" id="confirmRoot" hidden>
+  <div class="confirm-backdrop" data-confirm-cancel></div>
+  <div class="confirm-dialog" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="confirm-icon">!</div>
+    <h3 id="confirmTitle">重新开始实验？</h3>
+    <p id="confirmText">所有已安装的器材、测量读数和实验进度都会被清空。</p>
+    <div class="confirm-actions">
+      <button type="button" class="footer-btn ghost" data-confirm-cancel>取消</button>
+      <button type="button" class="footer-btn danger" data-confirm-ok>清空并重来</button>
+    </div>
+  </div>
+</div>
+
+<noscript><div class="noscript">本课件需要启用 JavaScript 才能运行。</div></noscript>
+<!--SCRIPT-->
+</body>
+</html>
